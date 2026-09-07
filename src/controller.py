@@ -68,7 +68,7 @@ def scrape_specific_matches(data):
                 "httpResponseBody": True,
                 "followRedirect": True,
             },
-            timeout=60
+            timeout=300,
         )
 
         try:
@@ -120,7 +120,7 @@ def scrape_last_n_matches(data, n):
                 "httpResponseBody": True,
                 "followRedirect": True,
             },
-            timeout=60,
+            timeout=300,
         )
 
         try:
