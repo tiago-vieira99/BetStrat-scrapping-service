@@ -325,6 +325,7 @@ def getLeagueTeamsFromWF(urlLeaguesList, driver):
                 "httpResponseBody": True,
                 "followRedirect": True,
             },
+            timeout=60,
         )
 
         source_code = api_response.json().get("httpResponseBody")
@@ -348,11 +349,13 @@ def getLeagueTeamsFromWF(urlLeaguesList, driver):
                 #     table = tables[j]
                 for i, row in enumerate(tables[0].find_all('tr')):
                     if i != 0:
-                        rows.append([el.text.strip() for el in row])
+                        #rows.append([el.text.strip() for el in row])
+                        rows.append(row.find('a')['href'].split('/')[2] + '/')
 
                 logging.info("Number of teams collected: " + str(len(rows)))
                 for i, r in enumerate(rows):
-                    teams[r[2].split('\n')[0]] = i+1;
+                    #teams[r[2].split('\n')[0]] = i+1;
+                    teams[r] = i+1;
                     # break
             else:
                 logging.info(f'Failed to scrape data from {url}.')
